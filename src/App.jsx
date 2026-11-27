@@ -8,8 +8,9 @@ import CartPage from './components/CartItem';
 function LandingPage() {
   return (
     <>
+      <Navbar />
       <section className="hero">
-        <h1>Paradise Nursery</h1>
+        <h1>Welcome to Paradise Nursery</h1>
         <p>Bring the beauty of plants into your everyday life.</p>
         <Link to="/products" className="get-started">Get Started</Link>
       </section>
@@ -21,7 +22,6 @@ function LandingPage() {
 export default function App() {
   return (
     <div className="app">
-      <Navbar />
       <main>
         <Routes>
           <Route path="/" element={<LandingPage />} />
