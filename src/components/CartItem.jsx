@@ -45,17 +45,37 @@ export default function CartPage() {
   const totalAmount = useSelector(selectTotalAmount);
   const [message, setMessage] = useState('');
 
+  const navbar = (
+    <nav className="navbar">
+      <Link to="/" className="brand">Paradise Nursery</Link>
+      <ul className="nav-links">
+        <li><Link to="/">Home</Link></li>
+        <li><Link to="/products">Plants</Link></li>
+        <li>
+          <Link to="/cart" className="cart-icon" aria-label="Shopping cart">
+            🛒 <span className="cart-count">{items.reduce((sum, i) => sum + i.quantity, 0)}</span>
+          </Link>
+        </li>
+      </ul>
+    </nav>
+  );
+
   if (items.length === 0) {
     return (
+      <>
+      {navbar}
       <section className="cart-page">
         <h2>Your Shopping Cart</h2>
         <p>Your cart is empty.</p>
         <Link to="/products" className="link-button">Continue Shopping</Link>
       </section>
+      </>
     );
   }
 
   return (
+    <>
+    {navbar}
     <section className="cart-page">
       <h2>Your Shopping Cart</h2>
 
@@ -74,5 +94,6 @@ export default function CartPage() {
         {message && <p className="coming-soon">{message}</p>}
       </div>
     </section>
+    </>
   );
 }
